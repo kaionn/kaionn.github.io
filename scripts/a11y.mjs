@@ -11,14 +11,6 @@ const VIEWPORTS = [
   { name: "mobile", width: 390, height: 844 },
 ];
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
-// 直すと見た目が変わるため、点検は続けつつ失敗にはしない既知の違反。直したら行を消す。
-const KNOWN_ISSUES = [
-  {
-    path: "/404.html",
-    rule: "color-contrast",
-    reason: "Next.js 既定の 404 画面。OS がライト表示のとき白背景に淡色の文字が載る",
-  },
-];
 const CONTENT_TYPES = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -58,13 +50,8 @@ function startServer() {
   });
 }
 
-function findKnownIssue(path, violation) {
-  return KNOWN_ISSUES.find((issue) => issue.path === path && issue.rule === violation.id);
-}
-
-function printViolation(violation, knownIssue) {
-  const label = knownIssue ? `既知: ${knownIssue.reason}` : violation.impact;
-  console.log(`  [${label}] ${violation.id}: ${violation.help}`);
+function printViolation(violation) {
+  console.log(`  [${violation.impact}] ${violation.id}: ${violation.help}`);
   console.log(`    ${violation.helpUrl}`);
   for (const node of violation.nodes) {
     console.log(`    - ${node.target.join(" ")}`);
@@ -97,14 +84,11 @@ try {
       const page = await context.newPage();
       await page.goto(origin + path, { waitUntil: "load" });
       const { violations } = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
-      const unknown = violations.filter((violation) => !findKnownIssue(path, violation));
-      console.log(
-        `${path} (${viewport.name}): 違反 ${unknown.length} 件、既知 ${violations.length - unknown.length} 件`,
-      );
+      console.log(`${path} (${viewport.name}): 違反 ${violations.length} 件`);
       for (const violation of violations) {
-        printViolation(violation, findKnownIssue(path, violation));
+        printViolation(violation);
       }
-      violationCount += unknown.length;
+      violationCount += violations.length;
       await page.close();
     }
     await context.close();
@@ -118,4 +102,4 @@ if (violationCount > 0) {
   console.error(`\nWCAG 2.x A/AA の違反が合計 ${violationCount} 件あります。`);
   process.exit(1);
 }
-console.log("\n既知のものを除き、WCAG 2.x A/AA の違反はありません。");
+console.log("\nWCAG 2.x A/AA の違反はありません。");
