@@ -36,8 +36,11 @@ export default function WorkCard({ work, featured = false }: WorkCardProps) {
           {work.summary}
         </Text>
         <HStack gap={4} className="mt-5 font-mono text-sm">
+          {/* どのカードも「遊ぶ →」「GitHub →」で同じ名前になるので、label で作品名と新しいタブで開くことを足す。
+              矢印を別の span に分けると字形が変わるため、子要素は分けない。 */}
           <Link
             href={work.liveUrl}
+            label={`${work.liveLabel}（${work.name}・新しいタブで開く）`}
             target="_blank"
             rel="noreferrer"
             type="inherit"
@@ -48,6 +51,7 @@ export default function WorkCard({ work, featured = false }: WorkCardProps) {
           {work.githubUrl ? (
             <Link
               href={work.githubUrl}
+              label={`GitHub（${work.name}・新しいタブで開く）`}
               target="_blank"
               rel="noreferrer"
               type="inherit"

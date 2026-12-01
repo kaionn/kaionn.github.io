@@ -24,8 +24,8 @@ export default function Home() {
           <Skills />
           <Career />
           <Contact />
-          <SiteFooter />
         </VStack>
+        <SiteFooter />
       </div>
     </div>
   );

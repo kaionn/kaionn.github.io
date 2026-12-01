@@ -55,7 +55,10 @@ export default function Skills() {
             key={category.label}
             className="flex flex-col gap-2 md:flex-row md:items-baseline md:gap-5"
           >
-            <div className="skill-label shrink-0 text-[13px] text-muted md:w-[100px]">
+            <div
+              id={`skill-${category.label.toLowerCase()}`}
+              className="skill-label shrink-0 text-[13px] text-muted md:w-[100px]"
+            >
               <svg
                 viewBox="0 0 24 24"
                 width="14"
@@ -71,16 +74,20 @@ export default function Skills() {
               </svg>
               {category.label}
             </div>
-            <div className="flex flex-wrap gap-2.5">
+            <ul
+              role="list"
+              aria-labelledby={`skill-${category.label.toLowerCase()}`}
+              className="flex flex-wrap gap-2.5"
+            >
               {category.items.map((item) => (
-                <span
+                <li
                   key={item}
                   className={`rounded border border-white/10 px-[14px] py-2 text-sm ${TAG_STYLES[category.color]}`}
                 >
                   {item}
-                </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         ))}
       </div>
