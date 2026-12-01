@@ -37,13 +37,14 @@ export default function Career() {
   return (
     <section id="career">
       <h2 className="section-heading"><span>04</span> Career</h2>
-      <div className="ml-1.5 flex flex-col border-l-2 border-accent/30">
+      <ol role="list" className="ml-1.5 flex flex-col border-l-2 border-accent/30">
         {CAREER_ENTRIES.map((entry, i) => (
-          <div
+          <li
             key={entry.period}
             className={`relative pl-7 ${i < CAREER_ENTRIES.length - 1 ? "pb-8" : "pb-2"}`}
           >
             <span
+              aria-hidden="true"
               className={`absolute -left-[7px] top-1.5 h-3 w-3 rounded-full ${entry.current ? "bg-accent" : "bg-accent/45"}`}
             />
             <div className="text-[13px] text-accent-light">{entry.period}</div>
@@ -53,9 +54,9 @@ export default function Career() {
             <div className="mt-1.5 text-sm leading-relaxed text-muted">
               {entry.focus}
             </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ol>
       {RESUME_URL !== null && (
         <a
           href={RESUME_URL}
@@ -64,6 +65,7 @@ export default function Career() {
           className="mt-6 inline-block font-mono text-sm text-accent-light underline-offset-4 hover:underline"
         >
           職務経歴書(PDF)
+          <span className="sr-only">（新しいタブで開く）</span>
         </a>
       )}
     </section>

@@ -51,7 +51,7 @@ export default function Hero() {
             type="inherit"
             color="secondary"
           >
-            お仕事のご相談 →
+            お仕事のご相談 <span aria-hidden="true">→</span>
           </Link>
         </HStack>
         <HStack className="profile-links">
@@ -62,7 +62,7 @@ export default function Hero() {
             type="inherit"
             color="secondary"
           >
-            GitHub ↗
+            GitHub<span className="sr-only">（新しいタブで開く）</span> <span aria-hidden="true">↗</span>
           </Link>
           <Link
             href={X_URL}
@@ -71,10 +71,10 @@ export default function Hero() {
             type="inherit"
             color="secondary"
           >
-            X ↗
+            X<span className="sr-only">（新しいタブで開く）</span> <span aria-hidden="true">↗</span>
           </Link>
           <Link href={`mailto:${CONTACT_EMAIL}`} type="inherit" color="secondary">
-            Email ↗
+            Email <span aria-hidden="true">↗</span>
           </Link>
         </HStack>
       </div>
