@@ -39,12 +39,12 @@ export default function SiteFooter() {
   return (
     <footer className="site-footer">
       <p>© 2026 kaionn · kaionn.github.io</p>
-      <ul className="footer-links">
+      <ul className="footer-links" role="list">
         {FOOTER_LINKS.map((link) => (
           <li key={link.label}>
             <a
               href={link.href}
-              aria-label={link.label}
+              aria-label={link.external ? `${link.label}（新しいタブで開く）` : link.label}
               title={link.label}
               {...(link.external ? { target: "_blank", rel: "noreferrer" } : {})}
             >

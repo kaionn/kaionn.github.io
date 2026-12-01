@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <div className="site-shell bg-bg text-text">
-      <div className="portfolio-layout flex min-h-screen flex-col pb-8">
+      <div className="portfolio-layout flex min-h-screen flex-col">
         <header className="site-header">
           <Link href="/" aria-label="kaionn トップへ" className="wordmark">
             kaionn<span aria-hidden="true">.</span>
