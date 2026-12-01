@@ -16,6 +16,7 @@ export default function Contact() {
           className="rounded border border-accent bg-accent-light px-7 py-3 font-bold text-bg"
         >
           GitHub
+          <span className="sr-only">（新しいタブで開く）</span>
         </a>
         <a
           href={X_URL}
@@ -24,6 +25,7 @@ export default function Contact() {
           className="rounded border border-text/30 px-7 py-3 transition-colors hover:border-accent/50 hover:text-accent-light"
         >
           X
+          <span className="sr-only">（新しいタブで開く）</span>
         </a>
         <a
           href={`mailto:${CONTACT_EMAIL}`}
