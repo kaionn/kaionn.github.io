@@ -27,7 +27,7 @@
 .vm-root{position:relative;width:100%;min-width:0;height:auto;overflow-x:hidden;overflow-x:clip;background:var(--vm-night);color:var(--vm-on-night);font-family:Hiragino Sans,Noto Sans JP,Yu Gothic,Meiryo,sans-serif;line-height:1.6;--in:200ms;-webkit-text-size-adjust:100%}
 .vm-root.is-quick{--in:120ms}
 .vm-root p,.vm-root h1,.vm-root h2,.vm-root h3,.vm-root h4,.vm-root dl,.vm-root dd,.vm-root ul,.vm-root ol{margin:0;padding:0}
-.vm-root ul,.vm-root ol,.vm-root .vm-keys li,.vm-root .vm-career li,.vm-root .vm-topics li,.vm-root .vm-parts li,.vm-root .vm-techs li,.vm-root .vm-steps li,.vm-root .vm-tales li{list-style:none}
+.vm-root ul,.vm-root ol,.vm-root .vm-keys li,.vm-root .vm-career li,.vm-root .vm-topics li,.vm-root .vm-parts li,.vm-root .vm-techs li,.vm-root .vm-steps li,.vm-root .vm-tales li,.vm-root .vm-timeline li,.vm-root .vm-links li{list-style:none}
 .vm-root button{font-family:inherit}
 .vm-root button:focus-visible,.vm-root a:focus-visible{outline:3px solid var(--vm-focus-on-dark);outline-offset:2px}
 .vm-root h2:focus,.vm-root h3:focus{outline:none}
@@ -212,7 +212,34 @@
 .vm-tales li:first-child{padding-top:var(--vm-sp-1)}
 .vm-tale-no{font-size:var(--vm-fs-13);font-weight:700;line-height:1.5}
 .vm-root .vm-tale-text{margin-top:var(--vm-sp-1);font-family:Hiragino Mincho ProN,Yu Mincho,serif;font-size:var(--vm-fs-18);line-height:1.9;overflow-wrap:anywhere}
-.vm-contacts{padding-top:var(--vm-sp-2);padding-bottom:var(--vm-sp-2)}
+/* 詳しい表示: 作品・経歴の見出しごとのまとまり。区切り線で段落の切れ目を見せる */
+.vm-block{padding-top:var(--vm-sp-5);border-top:1px solid var(--vm-paper-line)}
+.vm-root .vm-card-main>.vm-block{margin-top:var(--vm-sp-6)}
+.vm-root .vm-block>*+*{margin-top:var(--vm-sp-3)}
+.vm-lead{max-width:44em}
+/* 名前の下に説明を置く並び。狭い列でも 1 行の文字数を確保する */
+.vm-points.is-text{border-top:0}
+.vm-points.is-text .vm-point{grid-template-columns:minmax(0,1fr);gap:2px;padding:var(--vm-sp-3) 0}
+.vm-points.is-text .vm-point:first-child{padding-top:0}
+.vm-points.is-text .vm-point:last-child{padding-bottom:0;border-bottom:0}
+.vm-block>.vm-sub{font-size:var(--vm-fs-16)}
+.vm-points.is-text dt{font-size:var(--vm-fs-14);font-weight:700;line-height:1.7;overflow-wrap:anywhere}
+.vm-root .vm-point dd>*+*{margin-top:var(--vm-sp-2)}
+.vm-point dd .vm-steps{margin-top:var(--vm-sp-2)}
+.vm-timeline{margin-top:var(--vm-sp-4);border-top:1px solid var(--vm-paper-line)}
+.vm-timeline li{display:grid;grid-template-columns:210px minmax(0,1fr);gap:var(--vm-sp-1) var(--vm-sp-6);padding:10px 0;border-bottom:1px solid var(--vm-paper-line);font-size:var(--vm-fs-16);line-height:1.7;overflow-wrap:anywhere}
+.vm-timeline-period{font-weight:700}
+.vm-links{display:flex;flex-wrap:wrap;gap:var(--vm-sp-2) var(--vm-sp-3)}
+.vm-links li{flex:1 1 220px;max-width:260px}
+.vm-links .vm-cta{max-width:none;margin-top:0}
+.vm-note{font-size:var(--vm-fs-14);line-height:1.7}
+.vm-root .vm-list>.vm-list-in>section>.vm-note{margin-top:var(--vm-sp-3)}
+.vm-intro-sub{font-size:var(--vm-fs-18);line-height:1.5}
+.vm-root .vm-intro-sub{margin-top:var(--vm-sp-8);margin-bottom:var(--vm-sp-2)}
+.vm-root .vm-intro-name+.vm-intro-text{margin-top:var(--vm-sp-2)}
+.vm-root .vm-intro-text+.vm-intro-text{margin-top:var(--vm-sp-3)}
+.vm-root .vm-points+.vm-intro-text{margin-top:var(--vm-sp-4)}
+.vm-root .vm-intro .vm-points{margin-bottom:var(--vm-sp-4)}
 .vm-list-end{margin-top:var(--vm-sp-11)}
 .vm-link{text-underline-offset:4px;overflow-wrap:anywhere}
 .vm-root .vm-link:focus-visible,.vm-root .vm-list a:focus-visible,.vm-root .vm-list button:focus-visible{outline-color:var(--vm-focus-on-light)}
@@ -241,7 +268,8 @@
 .vm-root .vm-spec dd,.vm-root .vm-spec dd p,.vm-root .vm-topics li,.vm-root .vm-card .vm-sub,.vm-root .vm-card .vm-lead{color:var(--vm-ink)}
 .vm-root .vm-parts li,.vm-root .vm-parts .vm-part-name,.vm-root .vm-techs li,.vm-root .vm-steps li{color:var(--vm-ink)}
 .vm-root .vm-point dt,.vm-root .vm-point dd,.vm-root .vm-point dd p,.vm-root .vm-tales li,.vm-root .vm-tales .vm-tale-text{color:var(--vm-ink)}
-.vm-root .vm-spec dt,.vm-root .vm-group,.vm-root .vm-tales .vm-tale-no{color:var(--vm-ink-sub)}
+.vm-root .vm-timeline li,.vm-root .vm-intro-sub{color:var(--vm-ink)}
+.vm-root .vm-spec dt,.vm-root .vm-group,.vm-root .vm-tales .vm-tale-no,.vm-root .vm-note{color:var(--vm-ink-sub)}
 .vm-root .vm-eyebrow,.vm-root .vm-brief .vm-brief-sub{color:var(--vm-ink-sub)}
 /* リンク */
 .vm-root a.vm-link{background:transparent;color:var(--vm-action)}
@@ -263,6 +291,9 @@
 .vm-root button.vm-close:hover{border-color:var(--vm-steel-500);background:#e4eaed;color:var(--vm-ink)}
 .vm-root .vm-detail .vm-cta,.vm-root .vm-card .vm-cta{border:0;background:var(--vm-action);color:var(--vm-white)}
 .vm-root .vm-detail .vm-cta:hover,.vm-root .vm-card .vm-cta:hover{background:var(--vm-action-hover);color:var(--vm-white)}
+.vm-root .vm-card .vm-cta.is-sub{border:2px solid var(--vm-action);background:var(--vm-white);color:var(--vm-action)}
+.vm-root .vm-card .vm-cta.is-sub:hover{border-color:var(--vm-action-hover);background:#e4eaed;color:var(--vm-action-hover)}
+.vm-root .vm-card .vm-cta.is-sub .vm-sr{color:var(--vm-action)}
 .vm-root .vm-detail button.vm-cta-more{border:2px solid var(--vm-action);background:var(--vm-white);color:var(--vm-action)}
 .vm-root .vm-detail button.vm-cta-more:hover{border-color:var(--vm-action-hover);background:#e4eaed;color:var(--vm-action-hover)}
 .vm-root button.vm-back{border:1px solid var(--vm-steel-500);background:var(--vm-white);color:var(--vm-ink)}
@@ -363,10 +394,16 @@
 .vm-spec-row,.vm-spec-row:first-child{grid-template-columns:minmax(0,1fr);gap:0;padding:var(--vm-sp-2) 0}
 .vm-card .vm-cta{max-width:100%}
 .vm-point{grid-template-columns:minmax(0,1fr)}
+.vm-timeline li{grid-template-columns:minmax(0,1fr);gap:0}
+.vm-links li{flex:1 1 100%;max-width:100%}
 .vm-parts{flex-direction:column}
 .vm-parts>li{flex:none;min-width:0}
 .vm-contact{grid-template-columns:84px minmax(0,1fr)}
 .vm-contact a{display:inline-flex;align-items:center;min-height:44px;padding:var(--vm-sp-1) 0}
+}
+/* PC 幅では、長いカードを読み進めても、缶と名前を左に残す。上の項目バーの下に付く */
+@media (min-width: 961px){
+.vm-card-head{align-self:start;position:sticky;top:76px}
 }
 /* 幅 420px 以下では、ボタンの列を銘板の左右へ 3px 広げ、硬貨の投入口を少し細くして、
    5 つのボタンの文字と枠線のあいだに余裕を持たせる。見出しとネジの位置、ボタンの高さと幅の下限は変えない */

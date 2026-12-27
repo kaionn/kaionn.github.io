@@ -3,14 +3,17 @@ import {
   CAREERS,
   CONTACTS,
   OWNER,
+  OWNER_POINTS,
   SECRET,
   SKILLS_VIEW,
   TOPICS,
   WORK_LIST,
+  WRITING,
   headingId,
 } from "@/lib/vending";
 import type {
   BuildPart,
+  Entry,
   CareerId,
   Career,
   Contact,
@@ -18,32 +21,13 @@ import type {
   SkillArea,
   SkillGroup,
   SkillUse,
-  TechPoint,
   Topic,
   Work,
   WorkId,
 } from "@/lib/vending";
 import { CanArt } from "./CanArt";
-import { ContactLink, WorkLink } from "./Decor";
-
-function SpecRow({ label, text }: { label: string; text: string }) {
-  return (
-    <div className="vm-spec-row">
-      <dt>{label}</dt>
-      <dd>{text}</dd>
-    </div>
-  );
-}
-
-function TechTags({ names }: { names: string[] }) {
-  return (
-    <ul className="vm-techs" role="list">
-      {names.map((name: string) => (
-        <li key={name}>{name}</li>
-      ))}
-    </ul>
-  );
-}
+import { ContactLink, RepoLink, WorkLink } from "./Decor";
+import { Block, EntryList, SpecRow, StackList, TechTags } from "./MoreParts";
 
 function CardHead({ id, name }: { id: WorkId | CareerId; name: string }) {
   return (
@@ -86,6 +70,18 @@ function CareerSection() {
   return (
     <section aria-labelledby={headingId("career")}>
       <TopicHeading topic="career" text="経歴" />
+      <ol className="vm-timeline" role="list" aria-label="経歴の流れ（新しい順）">
+        {CAREERS.map((career: Career) => (
+          <li key={career.id}>
+            <span className="vm-timeline-period">
+              {career.start} – {career.end}
+            </span>
+            <span>
+              {career.name} / {career.role}
+            </span>
+          </li>
+        ))}
+      </ol>
       {CAREERS.map((career: Career) => (
         <article
           className="vm-card"
@@ -97,13 +93,17 @@ function CareerSection() {
             <dl className="vm-spec">
               <SpecRow label="期間" text={`${career.start} – ${career.end}`} />
               <SpecRow label="役割" text={career.role} />
-              <SpecRow label="担当領域" text={career.area} />
+              {career.facts.map((fact: Entry) => (
+                <SpecRow key={fact.name} label={fact.name} text={fact.text} />
+              ))}
             </dl>
-            <h4 className="vm-sub">取り組みと技術構成</h4>
-            <p className="vm-lead">{career.story}</p>
-            <BuildFigure career={career} />
-            <h4 className="vm-sub">関連スキル</h4>
-            <TechTags names={career.tech} />
+            <Block title="担当範囲">
+              <p className="vm-lead">{career.story}</p>
+              <BuildFigure career={career} />
+            </Block>
+            <Block title="関連する技術">
+              <TechTags names={career.tech} />
+            </Block>
           </div>
         </article>
       ))}
@@ -112,8 +112,7 @@ function CareerSection() {
 }
 
 function WorkCard({ work, picked }: { work: Work; picked: boolean }) {
-  const playable = work.kind === "Playable Game";
-  const steps = work.steps.map((step: string) => <li key={step}>{step}</li>);
+  const steps = work.howTo.map((step: string) => <li key={step}>{step}</li>);
   return (
     <article
       className={`vm-card ${picked ? "is-picked" : ""}`}
@@ -122,32 +121,54 @@ function WorkCard({ work, picked }: { work: Work; picked: boolean }) {
       <CardHead id={work.id} name={work.name} />
       <div className="vm-card-main">
         <p className="vm-lead is-concept">{work.concept}</p>
-        <h4 className="vm-sub">{playable ? "遊び方" : "仕組み"}</h4>
-        {playable ? (
-          <ol className="vm-steps is-numbered" role="list">
-            {steps}
-          </ol>
-        ) : (
-          <ul className="vm-steps" role="list">
-            {steps}
-          </ul>
-        )}
-        <h4 className="vm-sub">技術的な見どころ</h4>
-        <dl className="vm-points">
-          {work.points.map((point: TechPoint) => (
-            <div className="vm-point" key={point.seen}>
-              <dt>
-                <TechTags names={point.tech} />
-              </dt>
-              <dd>{point.seen}</dd>
-            </div>
+        <Block title="概要・背景">
+          {work.overview.map((text: string) => (
+            <p className="vm-lead" key={text}>
+              {text}
+            </p>
           ))}
-        </dl>
-        <dl className="vm-spec">
-          <SpecRow label="種類" text={work.kind} />
-          <SpecRow label="缶の動き" text={work.canMotion} />
-        </dl>
-        <WorkLink work={work} />
+        </Block>
+        <Block title={work.howToLabel}>
+          {work.howToOrdered ? (
+            <ol className="vm-steps is-numbered" role="list">
+              {steps}
+            </ol>
+          ) : (
+            <ul className="vm-steps" role="list">
+              {steps}
+            </ul>
+          )}
+        </Block>
+        <Block title="主な機能">
+          <EntryList entries={work.features} />
+        </Block>
+        <Block title="技術構成">
+          <StackList rows={work.stack} />
+        </Block>
+        <Block title="設計上の工夫">
+          <EntryList entries={work.design} />
+        </Block>
+        <Block title="リンク">
+          <ul className="vm-links" role="list">
+            <li>
+              <WorkLink work={work} />
+            </li>
+            {work.repo ? (
+              <li>
+                <RepoLink source={work.repo} />
+              </li>
+            ) : null}
+          </ul>
+          {work.repo ? null : (
+            <p className="vm-note">この作品のリポジトリは公開していません。</p>
+          )}
+        </Block>
+        <Block title="この缶について">
+          <dl className="vm-spec">
+            <SpecRow label="種類" text={work.kind} />
+            <SpecRow label="缶の動き" text={work.canMotion} />
+          </dl>
+        </Block>
       </div>
     </article>
   );
@@ -175,6 +196,7 @@ function SkillCard({ group }: { group: SkillGroup }) {
     <article className="vm-card is-plain">
       <h3>{group.label}</h3>
       <div className="vm-card-main">
+        <p className="vm-lead">{group.lead}</p>
         {group.areas.flatMap((area: SkillArea) => [
           <h4 className="vm-sub" key={area.label}>
             {area.label}
@@ -208,6 +230,9 @@ function SkillSection() {
   return (
     <section aria-labelledby={headingId("skill")}>
       <TopicHeading topic="skill" text="スキル" />
+      <p className="vm-note">
+        年数やレベルは書かず、どの仕事・作品でどう使ったかだけを並べています。
+      </p>
       {SKILLS_VIEW.map((group: SkillGroup) => (
         <SkillCard key={group.label} group={group} />
       ))}
@@ -221,20 +246,42 @@ function SecretSection() {
     <section aria-labelledby={headingId("secret")}>
       <TopicHeading topic="secret" text="？ 自販機の裏話" />
       <div className="vm-card is-plain">
-        <ol className="vm-tales" role="list">
-          {secret.notes.map((note: string, index: number) => (
-            <li key={note}>
-              <p className="vm-tale-no">その {index + 1}</p>
-              <p className="vm-tale-text">{note}</p>
-            </li>
-          ))}
-        </ol>
-        <dl className="vm-spec">
-          <SpecRow label="原材料" text={secret.ingredients.join(" / ")} />
-          <SpecRow label="自販機では" text={secret.hint} />
-        </dl>
+        <h3>開発あるあるのメモ</h3>
+        <div className="vm-card-main">
+          <ol className="vm-tales" role="list">
+            {secret.notes.map((note: string, index: number) => (
+              <li key={note}>
+                <p className="vm-tale-no">その {index + 1}</p>
+                <p className="vm-tale-text">{note}</p>
+              </li>
+            ))}
+          </ol>
+          <dl className="vm-spec">
+            <SpecRow label="原材料" text={secret.ingredients.join(" / ")} />
+            <SpecRow label="自販機では" text={secret.hint} />
+          </dl>
+        </div>
+      </div>
+      <div className="vm-card is-plain">
+        <h3>この自販機について</h3>
+        <div className="vm-card-main">
+          <EntryList entries={secret.siteNotes} />
+        </div>
       </div>
     </section>
+  );
+}
+
+function ExternalText({ url, text }: { url: string; text: string }) {
+  return (
+    <a
+      className="vm-link"
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {text}
+    </a>
   );
 }
 
@@ -243,20 +290,28 @@ function ContactSection() {
     <section aria-labelledby={headingId("contact")}>
       <TopicHeading topic="contact" text="連絡先" />
       <div className="vm-card is-plain vm-contacts">
-        <dl>
-          {CONTACTS.map((contact: Contact) => (
-            <div className="vm-contact" key={contact.label}>
-              <dt>{contact.label}</dt>
-              <dd>
-                <ContactLink
-                  contact={contact}
-                  text={contact.display}
-                  className="vm-link"
-                />
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <h3>いっしょに何かつくりましょう</h3>
+        <div className="vm-card-main">
+          <p className="vm-lead">副業・業務委託のご相談、お気軽にどうぞ。</p>
+          <dl>
+            {CONTACTS.map((contact: Contact) => (
+              <div className="vm-contact" key={contact.label}>
+                <dt>{contact.label}</dt>
+                <dd>
+                  <ContactLink
+                    contact={contact}
+                    text={contact.display}
+                    className="vm-link"
+                  />
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="vm-lead">
+            学んだことは <ExternalText url={WRITING.url} text={WRITING.label} />{" "}
+            に書いています。
+          </p>
+        </div>
       </div>
     </section>
   );
@@ -264,6 +319,7 @@ function ContactSection() {
 
 function Intro() {
   const owner = OWNER;
+  const x = CONTACTS.find((contact: Contact) => contact.label === "X");
   return (
     <div className="vm-intro">
       <TopicHeading topic="all" text="一覧" />
@@ -272,6 +328,14 @@ function Intro() {
       </p>
       <p className="vm-intro-text">{owner.intro}</p>
       <p className="vm-intro-text">{owner.about}</p>
+      <h3 className="vm-intro-sub">いまやっていること</h3>
+      <EntryList entries={OWNER_POINTS} />
+      <p className="vm-intro-text">
+        学んだことは <ExternalText url={WRITING.url} text={WRITING.label} />{" "}
+        に、近況は{" "}
+        {x ? <ExternalText url={x.url} text={x.label} /> : "X"}{" "}
+        に書いています。
+      </p>
     </div>
   );
 }
