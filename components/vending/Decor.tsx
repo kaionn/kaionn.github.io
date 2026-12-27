@@ -1,4 +1,4 @@
-import type { Contact, ContactLabel, Work } from "@/lib/vending";
+import type { Contact, ContactLabel, Work, WorkSource } from "@/lib/vending";
 
 /* 連絡先のアイコン。色は文字と同じ currentColor */
 function ContactIcon({ label }: { label: ContactLabel }) {
@@ -108,6 +108,22 @@ export function WorkLink({ work }: { work: Work }) {
       rel="noopener noreferrer"
     >
       {work.cta}
+      <NewTabIcon />
+      <span className="vm-sr">（新しいタブ）</span>
+    </a>
+  );
+}
+
+/* 公開しているリポジトリへのリンク。主役の遊ぶ・開くボタンより控えめな見た目にする */
+export function RepoLink({ source }: { source: WorkSource }) {
+  return (
+    <a
+      className="vm-cta is-sub"
+      href={source.url}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {source.label} のリポジトリ
       <NewTabIcon />
       <span className="vm-sr">（新しいタブ）</span>
     </a>
