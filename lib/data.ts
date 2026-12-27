@@ -97,21 +97,24 @@ export const SKILLS = [
 
 export const CAREER = [
   {
-    period: '現在',
+    period: '2021/12 – 現在',
+    company: 'freee',
     role: 'フルスタックエンジニア',
-    description: '申請・承認基盤の設計・開発・運用',
+    description: '会計プロダクトの共通ワークフロー基盤（申請・承認）。承認経路エンジン（Go / gRPC）から申請基盤（Rails API）・埋め込みウィジェット（React / TypeScript）まで横断で担当',
     current: true,
   },
   {
-    period: '過去',
-    role: '単独立ち上げ',
-    description: '水槽 IoT プロジェクトの設計・実装・運用',
+    period: '2020/09 – 2021/11',
+    company: 'イノカ',
+    role: '研究開発エンジニア',
+    description: '水槽 IoT システムを 1 人で 0 から設計・構築・運用（RaspberryPi / Arduino + Rails / AWS）',
     current: false,
   },
   {
-    period: '過去',
-    role: 'バックエンドエンジニア',
-    description: '広告システムの開発・運用',
+    period: '2018/04 – 2020/08',
+    company: 'ヤフー',
+    role: '広告システムエンジニア',
+    description: 'インターネット広告の入稿システム。ターゲット属性の新規追加や SpringBoot メジャーバージョンアップ（Java / k8s）',
     current: false,
   },
 ] as const
