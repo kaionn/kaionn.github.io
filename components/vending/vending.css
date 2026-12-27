@@ -22,7 +22,6 @@
 /* 部品の寸法 */
 --vm-band-h:22px;--vm-tag-h:38px;--vm-push-h:35px;--vm-pickup-h:116px;--vm-base-h:9px;--vm-floor-h:56px;
 }
-body{margin:0;background:var(--vm-night)}
 /* 高さは中身と px だけで決める。画面や表示枠の高さを基準にした値はここに足さない */
 .vm-root,.vm-root *{box-sizing:border-box;max-width:100%}
 .vm-root{position:relative;width:100%;min-width:0;height:auto;overflow-x:hidden;overflow-x:clip;background:var(--vm-night);color:var(--vm-on-night);font-family:Hiragino Sans,Noto Sans JP,Yu Gothic,Meiryo,sans-serif;line-height:1.6;--in:200ms;-webkit-text-size-adjust:100%}
@@ -369,9 +368,21 @@ body{margin:0;background:var(--vm-night)}
 .vm-contact{grid-template-columns:84px minmax(0,1fr)}
 .vm-contact a{display:inline-flex;align-items:center;min-height:44px;padding:var(--vm-sp-1) 0}
 }
+/* 幅 420px 以下では、ボタンの列を銘板の左右へ 3px 広げ、硬貨の投入口を少し細くして、
+   5 つのボタンの文字と枠線のあいだに余裕を持たせる。見出しとネジの位置、ボタンの高さと幅の下限は変えない */
+@media (max-width: 420px){
+.vm-keys{gap:3px;margin:0 -3px}
+.vm-coin{width:44px}
+}
 /* いちばん狭いスマホでは、連絡先のボタンの幅を優先して硬貨の投入口を省く */
 @media (max-width: 374px){
 .vm-coin{display:none}
+}
+
+/* 1280×800 など、PC 幅で高さが低い画面では、脚部まで 1 画面に収める。
+   ヘッダー 52px + ステージ 748px = 800px。高さは px で決め、画面の高さには追従させない */
+@media (min-width: 961px) and (max-height: 819px){
+.vm-stage{height:748px}
 }
 
 /* Tailwind の初期化 CSS は見出しの太字とリンクの下線を消す。v6 はブラウザ標準に頼っていたので、ここで明示する */
