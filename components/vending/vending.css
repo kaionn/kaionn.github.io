@@ -22,7 +22,7 @@
 /* 部品の寸法 */
 --vm-band-h:22px;--vm-tag-h:38px;--vm-push-h:35px;--vm-pickup-h:116px;--vm-base-h:9px;--vm-floor-h:56px;
 }
-/* 高さは中身と px だけで決める。画面や表示枠の高さを基準にした値はここに足さない */
+/* 高さは中身と px だけで決める。画面や表示枠の高さを基準にした値はここに足さない（例外は、末尾の縦に広い PC 画面の枠だけ） */
 .vm-root,.vm-root *{box-sizing:border-box;max-width:100%}
 .vm-root{position:relative;width:100%;min-width:0;height:auto;overflow-x:hidden;overflow-x:clip;background:var(--vm-night);color:var(--vm-on-night);font-family:Hiragino Sans,Noto Sans JP,Yu Gothic,Meiryo,sans-serif;line-height:1.6;--in:200ms;-webkit-text-size-adjust:100%}
 .vm-root.is-quick{--in:120ms}
@@ -383,6 +383,25 @@
    ヘッダー 52px + ステージ 748px = 800px。高さは px で決め、画面の高さには追従させない */
 @media (min-width: 961px) and (max-height: 819px){
 .vm-stage{height:748px}
+}
+
+/* 縦に広い PC 画面（1920×1080 など）では、機体の大きさを変えず、余った高さだけを壁と路面に分ける。
+   余り = 画面の高さ − 820px（ヘッダー 52px + 基準のステージ 768px）。上の壁に 4 割、足元の路面に 6 割。
+   ステージは画面の下端まで届き、路面が画面の下端まで伸びる。幅 960px 以下には効かせない */
+@media (min-width: 961px) and (min-height: 821px){
+.vm-root{--vm-rest:calc(100svh - 820px);--vm-floor-h:calc(56px + var(--vm-rest) * .6)}
+.vm-stage{height:calc(100svh - 52px)}
+/* 路面が伸びても機体は縮めない */
+.vm-machine{height:712px}
+/* 機体が 余り × .4 だけ下がるので、紹介文の中心も同じだけ下げる */
+.vm-side{padding:calc(12px + var(--vm-rest) * .4) 0 calc(var(--vm-floor-h) + 8px)}
+/* 路地の絵は機体と同じ 712px の枠の右下に固定する。壁が上に伸びても、電線と室外機の縮尺は変わらない */
+.vm-alley{position:absolute;right:0;bottom:0;height:712px}
+/* 側溝は、機体の足元（路面の上端）から 56px 下。上端の 1px の境界線の分だけ背景の位置を引く */
+.vm-ground{background:linear-gradient(#18222f,#18222f) 0 55px/100% 2px no-repeat,linear-gradient(180deg,#101824,var(--vm-night))}
+/* 反射は路面の長さに比例させず、足元から自然に減衰させる。鏡像は最長 220px */
+.vm-floor-wide{background:radial-gradient(ellipse 50% min(100%,260px) at 50% 0,rgba(218,233,243,.28),rgba(218,233,243,.07) 58%,transparent 100%)}
+.vm-floor-mirror{height:min(calc(var(--vm-floor-h) - 8px),220px);opacity:.4}
 }
 
 /* Tailwind の初期化 CSS は見出しの太字とリンクの下線を消す。v6 はブラウザ標準に頼っていたので、ここで明示する */
