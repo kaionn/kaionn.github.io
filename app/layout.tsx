@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/config";
 import "./globals.css";
-import { Providers } from "./providers";
+
+const SITE_URL = "https://kaionn.github.io";
+const SITE_TITLE = "kaionn — 遊べるゲームと、小さなウェブアプリ";
+const SITE_DESCRIPTION =
+  "書いた線が空へ昇っていく書道、石が寝返るリバーシ、毎朝更新する技術ニュースと基礎解説。ブラウザで遊べる作品と、小さなウェブアプリを作っています。";
 
 export const metadata: Metadata = {
   title: SITE_TITLE,
@@ -33,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1726",
+  themeColor: "#0a0c0e",
 };
 
 interface RootLayoutProps {
@@ -42,9 +45,12 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="ja" data-theme="dark">
-      <body className="font-sans antialiased">
-        <Providers>{children}</Providers>
+    <html lang="ja" className="dark">
+      <head>
+        <meta name="color-scheme" content="dark" />
+      </head>
+      <body className="font-sans antialiased bg-wb-canvas text-wb-text">
+        {children}
       </body>
     </html>
   );
