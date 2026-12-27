@@ -477,7 +477,6 @@ const WORK_EXTRA: Record<WorkId, WorkExtra> = {
     overview: [
       "AI が毎朝届ける、ソフトウェア技術の基礎解説サイトです。Tech News Daily の姉妹サイトで、自動で回す仕組みは同じ形にそろえています。",
       "想定している読者は、「Web アプリは書けるが、インフラの内部動作は初学者」のエンジニアです。",
-      "2026 年 12 月 27 日の時点で、第 163 号まで公開しています。",
     ],
     howToLabel: "読み方",
     howToOrdered: false,
