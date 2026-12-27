@@ -626,13 +626,10 @@ const CAREER_EXTRA: Record<CareerId, CareerExtra> = {
     story:
       "会計プロダクトの共通ワークフロー基盤（申請・承認）を担当しています。承認経路エンジンから申請基盤、埋め込みウィジェットまで、横断で開発しています。",
     facts: [
-      {
-        name: "対象",
-        text: "会計プロダクトの共通ワークフロー基盤（申請・承認）",
-      },
+      { name: "対象", text: "共通ワークフロー基盤" },
       {
         name: "担当のしかた",
-        text: "承認経路エンジン、申請基盤、埋め込みウィジェットの 3 つを横断して担当",
+        text: "エンジン・API・ウィジェットを横断",
       },
     ],
     parts: [
@@ -649,10 +646,7 @@ const CAREER_EXTRA: Record<CareerId, CareerExtra> = {
       "水槽 IoT システムを、機器からクラウドまで 1 人で 0 から設計・構築・運用しました。",
     facts: [
       { name: "対象", text: "水槽 IoT システム" },
-      {
-        name: "担当のしかた",
-        text: "機器からクラウドまで、設計・構築・運用を 1 人で、0 から",
-      },
+      { name: "担当のしかた", text: "1 人で 0 から" },
     ],
     parts: [
       { name: "機器", tech: ["RaspberryPi", "Arduino"] },
@@ -666,10 +660,10 @@ const CAREER_EXTRA: Record<CareerId, CareerExtra> = {
     story:
       "広告の入稿システムで、ターゲット属性の新規追加や SpringBoot のメジャーバージョンアップを担当しました。",
     facts: [
-      { name: "対象", text: "インターネット広告の入稿システム" },
+      { name: "対象", text: "インターネット広告" },
       {
         name: "担当したこと",
-        text: "ターゲット属性の新規追加、SpringBoot のメジャーバージョンアップ",
+        text: "属性追加、SpringBoot メジャー刷新",
       },
     ],
     parts: [

@@ -216,7 +216,7 @@
 .vm-block{padding-top:var(--vm-sp-5);border-top:1px solid var(--vm-paper-line)}
 .vm-root .vm-card-main>.vm-block{margin-top:var(--vm-sp-6)}
 .vm-root .vm-block>*+*{margin-top:var(--vm-sp-3)}
-.vm-lead{max-width:44em}
+.vm-lead{max-width:44em;text-wrap:pretty}
 /* 名前の下に説明を置く並び。狭い列でも 1 行の文字数を確保する */
 .vm-points.is-text{border-top:0}
 .vm-points.is-text .vm-point{grid-template-columns:minmax(0,1fr);gap:2px;padding:var(--vm-sp-3) 0}
