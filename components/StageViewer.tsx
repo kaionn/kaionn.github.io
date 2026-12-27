@@ -241,11 +241,11 @@ function CareerView({ onWorkSelect }: { onWorkSelect: (id: WorkId) => void }) {
                   <div className="flex-1 w-px bg-wb-border min-h-6" />
                 )}
               </div>
-              <div className="pb-2">
+              <div className="pb-2 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span
                     className={[
-                      'font-mono text-xs px-1.5 py-0.5 rounded border',
+                      'font-mono text-xs px-1.5 py-0.5 rounded border whitespace-nowrap',
                       item.current
                         ? 'text-lime-400 border-lime-400/40 bg-lime-400/10'
                         : 'text-wb-muted border-wb-border',
@@ -253,9 +253,9 @@ function CareerView({ onWorkSelect }: { onWorkSelect: (id: WorkId) => void }) {
                   >
                     {item.period}
                   </span>
-                  <span className="text-wb-text text-sm font-medium">{item.role}</span>
+                  <span className="text-wb-text text-sm font-medium break-words">{item.company} / {item.role}</span>
                 </div>
-                <p className="text-wb-muted text-sm mt-1">{item.description}</p>
+                <p className="text-wb-muted text-sm mt-1 leading-relaxed break-words">{item.description}</p>
               </div>
             </li>
           ))}
