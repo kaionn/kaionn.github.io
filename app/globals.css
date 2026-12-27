@@ -25,6 +25,12 @@ html, body {
   color: #e8edf2;
 }
 
+/* 自販機のトップ画面は、下の余白も夜の路地の色にそろえる */
+html:has(.vm-root),
+body:has(.vm-root) {
+  background-color: #070b14;
+}
+
 /* Terminal scroll */
 .terminal-log {
   scroll-behavior: smooth;
@@ -85,7 +91,7 @@ html, body {
 }
 
 /* Focus ring */
-*:focus-visible {
+:where(*):focus-visible {
   outline: 2px solid #a3e635;
   outline-offset: 2px;
   border-radius: 2px;
