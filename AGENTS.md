@@ -2,33 +2,56 @@
 
 Project-specific guidance for AI coding agents.
 
-<!-- ASTRYX:START -->
-Astryx v0.7.11 · 174 components
-CLI: run every command as `npx @astryxdesign/cli@0.7.11 <cmd>` (shown below as `astryx ...`).
+## 技術スタック
 
-SETUP (once, in app entry e.g. main.tsx) — without these, components render unstyled:
-  import "@astryxdesign/core/reset.css";
-  import "@astryxdesign/core/astryx.css";
+- Next.js 16.2.10（`output: "export"` 静的書き出し）
+- React 19.2.4
+- Tailwind CSS v4（`@tailwindcss/postcss`）
+- TypeScript
+- ESLint 9 flat config（`eslint.config.mjs`）
 
-WORKFLOW — start every page from a template, never from scratch:
-1. `astryx build "<idea>"` — names the template to scaffold from and the parts it lacks.
-2. `astryx template <name> <path>` — scaffold it; keep its frame, gap and padding; replace the content.
-3. `astryx template <Block>` for parts it lacks; `astryx component <Name>` to read props before using one.
-Changing an existing page? Keep it: skip step 2 and add blocks/components inside its sections.
+ソースは `app/` `components/` `lib/` にある（`src/` ディレクトリは無い）。  
+`tsconfig` の `@/*` パスは `./*`（リポジトリルート）に解決される。
 
-RULES:
-- No <div> — components handle all layout and spacing.
-- Read `astryx docs layout` before changing a template's frame.
-- Dense data = rows (Table, List/Item), not Card-wrapped lists. Badge = counts only.
-- Style with component props first, then Tailwind utilities backed by tokens. No raw hex/px.
-- Palettes and custom colors go through the theme, never :root overrides. Run `astryx theme add <slug>` to import; `theme eject <slug>` only forks source. See `astryx docs theme`.
-- SELF-CHECK: re-read the file; replace any style={{…}}, raw <div>/<span>, imported .css/@apply, or hardcoded/arbitrary value (bg-[#fff], p-[13px]) with the component or a token-backed utility.
+## ディレクトリ
 
-`astryx help` lists every command. Key ones beyond the workflow:
-  search "<query>"   find any component / hook / doc / template
-  discover <words>   integrations you could add
-  docs <topic>       getting-started, principles, tokens, theme … (`astryx docs` lists all)
-  docs cli           commands and API reference
-  docs authoring     build an integration package, and every field it holds
-  upgrade --from <old version> --apply   run after a dependency bump
-<!-- ASTRYX:END -->
+| パス | 中身 |
+| --- | --- |
+| `app/` | ページ本体（`page.tsx`）、レイアウト（`layout.tsx`）、スタイル（`globals.css`）、favicon（`icon.svg`、`apple-icon.png`）|
+| `components/` | UI コンポーネント（`WorkbenchShell`、`TerminalPane`、`StageViewer`、`StandardProfileView`、`TopBar`）|
+| `lib/data.ts` | 作品・経歴・リンク・コマンドなどの定数とデータ |
+| `public/` | 静的ファイル（`og.png`、`works/*.png`、`.nojekyll`）|
+| `scripts/` | アクセシビリティ点検スクリプト（`a11y.mjs`）|
+
+## カラートークン
+
+Tailwind v4 の `@theme` で定義したダーク専用パレット：
+
+| クラス例 | 用途 |
+| --- | --- |
+| `bg-wb-canvas` / `text-wb-canvas` | 最も暗い背景（`#0a0c0e`）|
+| `bg-wb-surface` | カード・ペイン背景（`#101317`）|
+| `bg-wb-elevated` | ホバー・選択状態の浮き上がり（`#161b22`）|
+| `border-wb-border` | ボーダー（`#232931`）|
+| `text-wb-text` | 本文テキスト（`#e8edf2`）|
+| `text-wb-muted` | 副テキスト（`#9aa5b1`）|
+
+アクセントカラーは Tailwind 標準の `lime-400` と `amber-500`。
+
+## CI コマンド
+
+```sh
+npm ci
+npm run lint
+npm run typecheck   # next typegen && tsc --noEmit
+npm run build       # out/ に書き出し
+npx playwright install chromium  # 初回のみ
+npm run a11y        # axe-core で / と /404.html を点検
+```
+
+## アクセシビリティ
+
+- 対象ページ: `/` と `/404.html`
+- 画面幅: PC 1280×800、スマホ 390×844
+- 基準: WCAG 2.x A / AA
+- 違反 1 件で失敗。例外なし。`scripts/a11y.mjs` と `.github/workflows/` は変更しない。

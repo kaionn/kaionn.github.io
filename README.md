@@ -2,7 +2,7 @@
 
 kaionn のポートフォリオサイトです。<https://kaionn.github.io> で公開しています。
 
-Next.js の静的書き出し（`output: "export"`）で HTML を作り、GitHub Pages に置いています。画面の部品は Astryx（`@astryxdesign/core`）を使っています。
+Next.js の静的書き出し（`output: "export"`）で HTML を作り、GitHub Pages に置いています。ターミナル型の操作 UI と通常表示を切り替えられるインタラクティブなプロフィールサイトです。
 
 ## 必要なもの
 
