@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { playBeep, playMotion } from "@/lib/vending-audio";
 import {
   FIRST_OPEN_MS,
@@ -24,10 +30,39 @@ import {
   type RunState,
 } from "./shared";
 
+const REDUCE_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeReduceMotion(onChange: () => void): () => void {
+  const query = window.matchMedia(REDUCE_MOTION_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+function readReduceMotion(): boolean {
+  return window.matchMedia(REDUCE_MOTION_QUERY).matches;
+}
+
+/* 静的書き出しの HTML は false で描く。ハイドレーションのあとに OS の設定へ切り替わる */
+function readReduceMotionOnServer(): boolean {
+  return false;
+}
+
 export default function VendingApp() {
   /* null のあいだは自販機を出す */
   const [page, setPage] = useState<Page | null>(null);
-  const [calm, setCalm] = useState<boolean>(false);
+  /* 「動き控えめ」は OS の設定が初期値。ボタンを押したら、その手動の選択を優先する */
+  const osCalm = useSyncExternalStore(
+    subscribeReduceMotion,
+    readReduceMotion,
+    readReduceMotionOnServer,
+  );
+  const [manualCalm, setManualCalm] = useState<boolean | null>(null);
+  const calm = manualCalm ?? osCalm;
+  /* 画面に出ない読み上げ用の通知。n は、同じ文言が続いても読み上げさせるための通し番号 */
+  const [status, setStatus] = useState<{ text: string; n: number }>({
+    text: "",
+    n: 0,
+  });
   const [sound, setSound] = useState<boolean>(false);
   const [quick, setQuick] = useState<boolean>(false);
   const [run, setRun] = useState<RunState | null>(null);
@@ -41,6 +76,10 @@ export default function VendingApp() {
   const lastButtonRef = useRef<HTMLButtonElement | null>(null);
   const audioRef = useRef<AudioContext | null>(null);
   const returnRef = useRef<{ focusId: string; scrollY: number } | null>(null);
+
+  const announce = useCallback((text: string): void => {
+    setStatus((last) => ({ text, n: last.n + 1 }));
+  }, []);
 
   const clearTimer = useCallback((): void => {
     if (timerRef.current !== null) {
@@ -109,9 +148,14 @@ export default function VendingApp() {
       setQuick(isRepeat);
       setTray({ id, seq });
 
+      const opened = `${
+        product.type === "secret" ? "ひみつの缶" : product.name
+      }を購入しました。詳細を表示しています。`;
+
       if (calm) {
         setRun(null);
         setDetail(next);
+        announce(opened);
         return;
       }
 
@@ -121,11 +165,12 @@ export default function VendingApp() {
           timerRef.current = null;
           setRun(null);
           setDetail(next);
+          announce(opened);
         },
         isRepeat ? QUICK_OPEN_MS : FIRST_OPEN_MS,
       );
     },
-    [calm, clearTimer, playSafely, sound],
+    [announce, calm, clearTimer, playSafely, sound],
   );
 
   const closeDetail = useCallback((): void => {
@@ -150,6 +195,12 @@ export default function VendingApp() {
     setTray(null);
     setDetail(null);
     setPage(next);
+    announce("詳しい表示を開きました。");
+  };
+
+  const backToMachine = (): void => {
+    setPage(null);
+    announce("自販機に戻りました。");
   };
 
   /* 自販機へ戻ったら、開く前の位置と、開くときに使ったボタンへ返す */
@@ -172,6 +223,9 @@ export default function VendingApp() {
   return (
     <div className={rootClass}>
       <SharedDefs />
+      <p className="vm-sr" role="status" aria-live="polite" aria-atomic="true">
+        <span key={status.n}>{status.text}</span>
+      </p>
 
       <header className="vm-top">
         <h1>{OWNER.handle}</h1>
@@ -187,7 +241,7 @@ export default function VendingApp() {
             type="button"
             className={`vm-tool ${calm ? "is-on" : ""}`}
             aria-pressed={calm}
-            onClick={() => setCalm(!calm)}
+            onClick={() => setManualCalm(!calm)}
           >
             動き控えめ
           </button>
@@ -211,7 +265,7 @@ export default function VendingApp() {
         <MorePage
           page={page}
           onMove={setPage}
-          onBack={() => setPage(null)}
+          onBack={backToMachine}
         />
       ) : (
         <main className="vm-stage">
